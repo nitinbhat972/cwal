@@ -1,32 +1,56 @@
 [colors]
-background = '{background}8e'
-black = '{color0}'
-blue = '{color1}'
-cursor = '{cursor}'
-cyan = '{color2}'
-foreground = '{foreground}'
-green = '{color3}'
-magenta = '{color4}'
-red = '{color5}'
-tabs = '{foreground}'
-tabs-active = '{color6}'
-white = '{foreground}'
-yellow = '{color7}'
-dim-black = '{color0}8e'
-dim-blue = '{color1}8e'
-dim-cyan = '{color2}8e'
-dim-foreground = '{foreground}8e'
-dim-green = '{color3}8e'
-dim-magenta = '{color4}8e'
-dim-red = '{color5}8e'
-dim-white = '{color6}8e'
-dim-yellow = '{color7}8e'
-light-black = '{color9}'
-light-blue = '{color10}'
-light-cyan = '{color11}'
-light-foreground = '{color12}'
-light-green = '{color13}'
-light-magenta = '{color14}'
-light-red = '{color15}'
-light-white = '{color9}'
-light-yellow = '{color10}'
+# Regular colors
+background = "{background}"
+foreground = "{foreground}"
+black      = "{color0}"
+red        = "{color1}"
+green      = "{color2}"
+yellow     = "{color3}"
+blue       = "{color4}"
+magenta    = "{color5}"
+cyan       = "{color6}"
+white      = "{color7}"
+
+# Navigation
+bar         = "{background}"
+tabs-active = "{foreground}"
+tabs        = "{color8}"
+split       = "{color8}"
+
+# Search
+search-focused-match-background = "{color3}"
+search-match-background         = "{color8}"
+search-match-foreground         = "{foreground}"
+search-focused-match-foreground = "{background}"
+
+# Hints
+hint-foreground = "{background}"
+hint-background = "{color3}"
+
+# Selection
+selection-foreground = "{background}"
+selection-background = "{color4}"
+
+# Dim colors
+dim-background = "{background}"
+dim-foreground = "{foreground}"
+dim-black      = "{color0}"
+dim-red        = "{color1}"
+dim-green      = "{color2}"
+dim-yellow     = "{color3}"
+dim-blue       = "{color4}"
+dim-magenta    = "{color5}"
+dim-cyan       = "{color6}"
+dim-white      = "{color7}"
+
+# Light colors
+light-background = "{background}"
+light-foreground = "{foreground}"
+light-black      = "{color8}"
+light-red        = "{color9}"
+light-green      = "{color10}"
+light-yellow     = "{color11}"
+light-blue       = "{color12}"
+light-magenta    = "{color13}"
+light-cyan       = "{color14}"
+light-white      = "{color15}"
