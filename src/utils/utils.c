@@ -9,6 +9,7 @@
  */
 
 #include "utils.h"
+#include "utils/path.h"
 #include <fcntl.h>
 #include <spawn.h>
 #include <stdarg.h>
@@ -49,17 +50,39 @@ void reverse_colors(Palette *palette) {
   }
 }
 
-void preview_palette() {
+void preview_palette(void) {
   if (quiet_mode)
     return;
 
+  char *cache_home = get_cache_home();
+  char *color_file = build_path(cache_home, "cwal", "colors-rgb");
+  FILE *fp = fopen(color_file, "rb");
+  int r, g, b;
+
+  if (!fp)
+    logging(WARN, "Failed to open %s, falling back to terminal colors", color_file);
+
   printf("\n");
+
   for (int i = 0; i < 16; i++) {
-    printf("\033[48;5;%dm    \033[0m", i);
-    if (i % 8 == 7)
+    if (!fp)
+      printf("\033[48;5;%dm    \033[0m", i);
+    else {
+      fscanf(fp, " rgb ( %d , %d , %d ) ", &r, &g, &b);
+      printf("\033[48;2;%d;%d;%dm    \033[0m", r, g, b);
+    }
+
+    if (i == 7)
       printf("\n");
   }
+
   printf("\n");
+
+  if (fp)
+    fclose(fp);
+
+  free(color_file);
+  free(cache_home);
 }
 
 void set_quiet_mode(bool quiet) {
